@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emberfall Reliquary — a roguelike deckbuilder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">🔥 Emberfall Reliquary</div>
+    <div id="run-stats">
+      <span id="stat-hp" title="Health">❤️ 70/70</span>
+      <span id="stat-gold" title="Gold">🪙 0</span>
+      <span id="stat-floor" title="Floor">Floor 1</span>
+      <span id="stat-deck" title="Deck size">🃏 Deck 10</span>
+      <span id="stat-relics" title="Relics"></span>
+    </div>
+    <button id="btn-deckview" class="small-btn">View deck</button>
+    <button id="btn-restart" class="small-btn">New run</button>
+  </header>
+
+  <main id="stage">
+    <section id="screen-title" class="screen">
+      <h1>Emberfall Reliquary</h1>
+      <p class="tagline">The reliquary sank beneath the flood. You are its last lantern-keeper,
+      descending room by room with a deck of sparks, oil and stubborn light.</p>
+      <div class="title-cards">
+        <div class="howto"><h3>🗺️ Descend</h3><p>Pick your path on the room map: battles, elites, rests, a shop, and the Sunken Cantor at the bottom.</p></div>
+        <div class="howto"><h3>🃏 Build</h3><p>Win fights to draft new cards. Combine burn, block and card draw into a deck that is yours alone.</p></div>
+        <div class="howto"><h3>👁️ Read intents</h3><p>Every enemy telegraphs its next move. Spend your 3 energy where it matters most.</p></div>
+      </div>
+      <button id="btn-start" class="big-btn">Begin the descent</button>
+      <p class="hint">Mouse: click a card to play it · Keys 1–5 play cards · E ends the turn</p>
+    </section>
+
+    <section id="screen-map" class="screen hidden">
+      <h2 id="map-title">Choose your next room</h2>
+      <div id="map-board"></div>
+      <p class="hint">⚔️ battle · 💀 elite · 🔥 rest · 🛒 shop · ❔ event · 👑 boss</p>
+    </section>
+
+    <section id="screen-combat" class="screen hidden">
+      <div id="arena">
+        <div id="hero-panel">
+          <div id="hero-sprite">🧕</div>
+          <div class="panel-name">Lantern-Keeper</div>
+          <div class="hp-bar"><div id="hero-hp-fill"></div><span id="hero-hp-text"></span></div>
+          <div id="hero-status" class="status-row"></div>
+          <div id="energy-orbs" title="Energy"></div>
+        </div>
+        <div id="enemy-row"></div>
+      </div>
+      <div id="combat-log"></div>
+      <div id="hand-row"></div>
+      <div id="combat-controls">
+        <span id="pile-info"></span>
+        <button id="btn-endturn" class="big-btn">End turn (E)</button>
+      </div>
+    </section>
+
+    <section id="screen-reward" class="screen hidden">
+      <h2 id="reward-title">Victory — choose a card</h2>
+      <div id="reward-cards"></div>
+      <button id="btn-skip-reward" class="small-btn">Skip card</button>
+    </section>
+
+    <section id="screen-rest" class="screen hidden">
+      <h2>🔥 A dry ledge above the water</h2>
+      <p>The lantern steadies. Choose one:</p>
+      <div class="choice-row">
+        <button id="btn-rest-heal" class="big-btn">Rest — heal 30%</button>
+        <button id="btn-rest-upgrade" class="big-btn">Tend the flame — upgrade a card</button>
+      </div>
+      <div id="upgrade-list" class="hidden"></div>
+    </section>
+
+    <section id="screen-shop" class="screen hidden">
+      <h2>🛒 The Drowned Peddler</h2>
+      <p id="shop-gold"></p>
+      <div id="shop-cards"></div>
+      <button id="btn-leave-shop" class="big-btn">Leave</button>
+    </section>
+
+    <section id="screen-event" class="screen hidden">
+      <h2>❔ Something glints below</h2>
+      <p id="event-text"></p>
+      <div class="choice-row">
+        <button id="btn-event-a" class="big-btn"></button>
+        <button id="btn-event-b" class="big-btn"></button>
+      </div>
+    </section>
+
+    <section id="screen-end" class="screen hidden">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <div id="end-summary"></div>
+      <button id="btn-again" class="big-btn">Descend again</button>
+    </section>
+  </main>
+
+  <div id="deck-modal" class="hidden">
+    <div id="deck-modal-box">
+      <h3>Your deck</h3>
+      <div id="deck-modal-cards"></div>
+      <button id="btn-close-deck" class="small-btn">Close</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
